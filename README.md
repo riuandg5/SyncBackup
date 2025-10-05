@@ -4,11 +4,11 @@ Schedules periodic sync of specified folders to a local backup directory.
 
 ## Reason
 
-I created this project because I have a bad habit of using `Shift+Delete`, which permanently deletes files instead of sending them to the Recycle Bin. While I use git, cloud storage, and recovery tools like Recuva, there are a few systems at my work where these solutions aren't available. This backup utility is very helpful in such cases, providing an extra layer of protection against accidental deletion. It also helps protect my important files from deletion by others, ensuring there is always a backup available. Additionally, it is useful in situations like power failures, where files might be lost unexpectedly.
+I created this project because I have a bad habit of using `Shift+Delete`, which permanently deletes files instead of sending them to the Recycle Bin. While I use git, cloud storage, and recovery tools like Recuva, there are a few systems at my workplace where these solutions aren't available. This backup utility is very helpful in such cases, providing an extra layer of protection against accidental deletion. It also helps protect my important files from deletion by others, ensuring there is always a backup available. Additionally, it is useful in situations like power failures, where files might be lost unexpectedly.
 
 ## Features
 
--   **Automated Sync:** Backs up folders listed in `SOURCES.txt` to a local `BACKUP` directory with complete directory tree.
+-   **Automated Sync:** Backs up files/folders listed in `SOURCES.txt` to a local `BACKUP` directory with complete directory tree ignoring files/folders listed in `IGNORE.txt`.
 -   **Rotating Logs:** Keeps the last 5 sync logs for troubleshooting.
 -   **Scheduling:** Easily schedule or unschedule the backup task to run every 15 minutes.
 -   **Notifications:** Persistent popup messages for errors and status.
@@ -22,12 +22,13 @@ I created this project because I have a bad habit of using `Shift+Delete`, which
 -   `deschedule.bat` — Removes the scheduled backup task.
 -   `msgbox.vbs` — Displays persistent popup notifications.
 -   `assoc_vbs.bat` — Ensures `.vbs` files open with Windows Script Host.
--   `SOURCES.txt` — List of folders to back up (one per line).
+-   `SOURCES.txt` — List of files/folders to back up (one per line, `absolute path`).
+-   `IGNORE.txt` — List of files/folders to back up (one per line, `can be pattern`).
 
 ## Usage
 
-1. **Configure Sources:**  
-   Edit `SOURCES.txt` and add full paths to folders you want to back up.
+1. **Configure Sources and Ignore:**  
+   Create `SOURCES.txt` with full paths to files/folders you want to back up and create `IGNORE.txt` with patterns of files/folders to ignore.
 
 2. **Set VBS Association (Optional):**  
    Run `assoc_vbs.bat` as administrator if `.vbs` files do not open correctly.

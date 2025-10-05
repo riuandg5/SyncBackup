@@ -5,6 +5,7 @@ set "KEEP_LOGS=5"
 
 set "SCRIPT_DIR=%~dp0"
 set "SOURCE_LIST=%SCRIPT_DIR%SOURCES.txt"
+set "IGNORE_LIST=%SCRIPT_DIR%IGNORE.txt"
 set "BACKUP_ROOT=%SCRIPT_DIR%BACKUP"
 set "LOG_PREFIX=%SCRIPT_DIR%sync_"
 
@@ -32,6 +33,19 @@ if not exist "%SOURCE_LIST%" (
     exit /b
 )
 
+set "EXCLUDES="
+if exist "%IGNORE_LIST%" (
+    for /f "usebackq tokens=* delims=" %%I in ("%IGNORE_LIST%") do (
+        set "PAT=%%I"
+        if not "!PAT!"=="" (
+            set "PAT=!PAT:"=!"
+            if not "!PAT:~0,1!"=="#" (
+                set "EXCLUDES=!EXCLUDES! /XD "!PAT!" /XF "!PAT!""
+            )
+        )
+    )
+)
+
 echo ================================================== >> "%LOGFILE%"
 echo [%DATE% %TIME%] Starting sync >> "%LOGFILE%"
 
@@ -49,7 +63,7 @@ for /f "usebackq tokens=* delims=" %%A in ("%SOURCE_LIST%") do (
 
 	echo. >> "%LOGFILE%"
         echo [%DATE% %TIME%] Syncing "!SRC!" to "!DST!" >> "%LOGFILE%"
-        robocopy "!SRC!" "!DST!" /E /XO /NJH /NJS >> "%LOGFILE%" 2>&1
+        robocopy "!SRC!" "!DST!" /E /XO /NJH /NJS !EXCLUDES! >> "%LOGFILE%" 2>&1
     ) else (
         echo [%DATE% %TIME%] WARNING: Source path "!SRC!" does not exist >> "%LOGFILE%"
     )
